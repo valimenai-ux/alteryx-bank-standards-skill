@@ -1,0 +1,18 @@
+Third-party attribution
+
+The list of recognised Alteryx plugin strings and anchor names in
+skills/alteryx-bank-standards/scripts/catalog.json ("known_plugins"), and the table generated
+from it in references/tool-catalog.md, is derived in part from:
+
+  alteryx/skills, alteryx-designer/references/designer-tool-reference.yaml
+  https://github.com/alteryx/skills
+  Copyright Alteryx, Inc. Licensed under the Apache License, Version 2.0.
+  https://www.apache.org/licenses/LICENSE-2.0
+
+That data was merged with anchor names observed in publicly available workflow files and
+reformatted. No workflow files from third parties are included in this repository.
+
+Alteryx and Alteryx Designer are trademarks of Alteryx, Inc. This project is independent and is
+not affiliated with, endorsed by or supported by Alteryx, Inc., Snowflake Inc. or any bank.
+
+No licence has yet been chosen for the original material in this repository.

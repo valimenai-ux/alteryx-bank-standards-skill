@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.engine.log
+*.engine.err.log
+.DS_Store

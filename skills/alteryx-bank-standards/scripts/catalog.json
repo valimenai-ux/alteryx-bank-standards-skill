@@ -1,0 +1,4609 @@
+{
+ "meta": {
+  "generated": "2026-12-01",
+  "corpus": "554 Designer-saved .yxmd/.yxmc/.yxwz files from 13 public GitHub repositories (yxmdVer 8.5 to 2026.1), parsed mechanically; see references/SOURCES.md",
+  "official_reference": "alteryx/skills @ 3e44f02 (2026-11-23), alteryx-designer/references/designer-tool-reference.yaml, Apache-2.0",
+  "status_values": {
+   "real-file": "plugin, engine entry point, anchors and Configuration shape all observed in Designer-saved files",
+   "partial": "plugin, engine and anchors observed in files; some Configuration options not observed (see common_mistakes)",
+   "official-reference": "named in Alteryx's reference only; no real file found",
+   "unverified": "conflicting or no evidence; the builder refuses to emit it"
+  },
+  "universal_input_anchors": [
+   "Action",
+   "Question"
+  ]
+ },
+ "tools": {
+  "input_data": {
+   "name": "Input Data",
+   "palette": "In/Out",
+   "plugin": "AlteryxBasePluginsGui.DbFileInput.DbFileInput",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxDbFileInput",
+   "gui_only": false,
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 194,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {
+     "Output": 398
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Passwords/><File OutputFileName=\"\" RecordLimit=\"\" SearchSubDirs=\"False\" FileFormat=\"0\">{relative_path}.csv</File><FormatSpecificOptions><CodePage>28591</CodePage><Delimeter>,</Delimeter><IgnoreErrors>False</IgnoreErrors><FieldLen>254</FieldLen><AllowShareWrite>False</AllowShareWrite><HeaderRow>True</HeaderRow><IgnoreQuotes>DoubleQuotes</IgnoreQuotes><ImportLine>1</ImportLine></FormatSpecificOptions></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "`<Passwords>` must stay empty; a non-empty value is an embedded (encrypted) password and fails policy.",
+    "`Delimeter` is Alteryx's own spelling; `Delimiter` is silently ignored.",
+    "FileFormat codes verified in files: 0 = CSV, 19 = YXDB, 25 = XLSX, 23 = ODBC. Other codes are unverified.",
+    "ODBC form seen in files is `odbc:DSN=...|||\"TABLE\"` with FileFormat 23. The DCM form is UNVERIFIED: harvest it from a golden template."
+   ],
+   "notes": "YXDB form: `<File OutputFileName=\"\" FileFormat=\"19\" SearchSubDirs=\"False\" RecordLimit=\"\">{relative_path}.yxdb</File><FormatSpecificOptions/>`.",
+   "restricted": null
+  },
+  "output_data": {
+   "name": "Output Data",
+   "palette": "In/Out",
+   "plugin": "AlteryxBasePluginsGui.DbFileOutput.DbFileOutput",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxDbFileOutput",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 76,
+    "input_anchor_counts": {
+     "Input": 175
+    },
+    "output_anchor_counts": {},
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><File MaxRecords=\"\" FileFormat=\"0\">{relative_path}.csv</File><Passwords/><Disable>False</Disable><FormatSpecificOptions><LineEndStyle>CRLF</LineEndStyle><Delimeter>,</Delimeter><ForceQuotes>False</ForceQuotes><HeaderRow>True</HeaderRow><CodePage>28591</CodePage><WriteBOM>True</WriteBOM><SuppressBlankFile>False</SuppressBlankFile></FormatSpecificOptions><MultiFile value=\"False\"/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Element order differs from Input Data: `File` comes before `Passwords`.",
+    "Workflow-level 'Disable All Tools that Write Output' covers Output Data, Email and Amazon S3 Upload only, not In-DB writes.",
+    "Snowflake bulk (`snowbl:`) and DCM forms are UNVERIFIED in XML: harvest from a golden template."
+   ],
+   "notes": "YXDB form: `<File MaxRecords=\"\" FileFormat=\"19\">{relative_path}.yxdb</File><Passwords/><Disable>False</Disable><FormatSpecificOptions><WriteCompatibleVersion>False</WriteCompatibleVersion><NoSpatialIndex>False</NoSpatialIndex><SaveSource>True</SaveSource><SuppressBlankFile>False</SuppressBlankFile></FormatSpecificOptions><MultiFile value=\"False\"/>`.",
+   "restricted": null
+  },
+  "text_input": {
+   "name": "Text Input",
+   "palette": "In/Out",
+   "plugin": "AlteryxBasePluginsGui.TextInput.TextInput",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxTextInput",
+   "gui_only": false,
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 170,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {
+     "Output": 350
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><NumRows value=\"{n}\"/><Fields><Field name=\"{field}\"/></Fields><Data><r><c>{value}</c></r></Data></Configuration>",
+   "amp": "Under AMP, Text Input creates maximum-size string and integer fields and does not convert T/F to Bool. Always follow with a Select that sets types.",
+   "amp_only": false,
+   "common_mistakes": [
+    "`NumRows` must equal the number of `<r>` rows.",
+    "Each `<r>` needs one `<c>` per field, in field order. An empty cell is `<c/>`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "browse": {
+   "name": "Browse",
+   "palette": "In/Out",
+   "plugin": "AlteryxBasePluginsGui.BrowseV2.BrowseV2",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxBrowseV2",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 208,
+    "input_anchor_counts": {
+     "Input": 529
+    },
+    "output_anchor_counts": {},
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration/>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Designer writes a `<TempFile>` with a user-profile path into saved Browse tools. Never copy that element.",
+    "Not allowed in the production profile."
+   ],
+   "notes": "",
+   "restricted": "no-prod"
+  },
+  "select": {
+   "name": "Select",
+   "palette": "Preparation",
+   "plugin": "AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxSelect",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 284,
+    "input_anchor_counts": {
+     "Input": 787
+    },
+    "output_anchor_counts": {
+     "Output": 892
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><OrderChanged value=\"False\"/><CommaDecimal value=\"False\"/><SelectFields><SelectField field=\"{field}\" selected=\"True\" rename=\"{new_name}\" type=\"{type}\" size=\"{size}\"/><SelectField field=\"*Unknown\" selected=\"False\"/></SelectFields></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "`rename`, `type` and `size` are optional attributes; omit them rather than writing empty strings.",
+    "`*Unknown` controls fields not listed. `selected=\"False\"` drops new upstream columns (controlled pipelines); `True` passes them through.",
+    "FixedDecimal size is written as `precision.scale`, e.g. `size=\"19.6\"` (seen in files)."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "filter": {
+   "name": "Filter",
+   "palette": "Preparation",
+   "plugin": "AlteryxBasePluginsGui.Filter.Filter",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxFilter",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "False",
+    "True"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 215,
+    "input_anchor_counts": {
+     "Input": 394
+    },
+    "output_anchor_counts": {
+     "False": 103,
+     "True": 404
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Expression>{expression}</Expression><Mode>Custom</Mode></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Outputs are `True` and `False`, not `Output`.",
+    "Simple mode has a different shape (`<Mode>Simple</Mode><Simple><Operator/><Field/><Operands>…`); prefer Custom for generated workflows."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "formula": {
+   "name": "Formula",
+   "palette": "Preparation",
+   "plugin": "AlteryxBasePluginsGui.Formula.Formula",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxFormula",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 282,
+    "input_anchor_counts": {
+     "Input": 743
+    },
+    "output_anchor_counts": {
+     "Output": 798
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><FormulaFields><FormulaField expression=\"{expression}\" field=\"{field}\" size=\"{size}\" type=\"{type}\"/></FormulaFields></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "The expression is an XML attribute: `\"` becomes `&quot;`, `<` becomes `&lt;`, `&` becomes `&amp;`, newline becomes `&#10;`. Let an XML library do it.",
+    "Several `FormulaField` elements in one tool run top to bottom; later ones can use fields created earlier.",
+    "FixedDecimal inside an expression is converted to Double (15 significant digits)."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "multi_row_formula": {
+   "name": "Multi-Row Formula",
+   "palette": "Preparation",
+   "plugin": "AlteryxBasePluginsGui.MultiRowFormula.MultiRowFormula",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxMultiRowFormula",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 56,
+    "input_anchor_counts": {
+     "Input": 103
+    },
+    "output_anchor_counts": {
+     "Output": 112
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><UpdateField value=\"False\"/><UpdateField_Name>{existing_field}</UpdateField_Name><CreateField_Name>{new_field}</CreateField_Name><CreateField_Type>{type}</CreateField_Type><CreateField_Size>{size}</CreateField_Size><OtherRows>NULL</OtherRows><NumRows value=\"1\"/><Expression>{expression}</Expression><GroupByFields><Field field=\"{group_field}\"/></GroupByFields></Configuration>",
+   "amp": "Record order can differ under AMP; sort explicitly before this tool.",
+   "amp_only": false,
+   "common_mistakes": [
+    "`OtherRows` values seen in files: `Empty`, `NULL`, `Nearest`.",
+    "Row references are `[Row-1:field]` and `[Row+1:field]`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "sort": {
+   "name": "Sort",
+   "palette": "Preparation",
+   "plugin": "AlteryxBasePluginsGui.Sort.Sort",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxSort",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 97,
+    "input_anchor_counts": {
+     "Input": 147
+    },
+    "output_anchor_counts": {
+     "Output": 172
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><SortInfo locale=\"1033\"><Field field=\"{field}\" order=\"Ascending\"/></SortInfo></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "`order` is `Ascending` or `Descending`.",
+    "`locale` is a Windows LCID; 1033 is en-US. Designer writes the author's locale."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "unique": {
+   "name": "Unique",
+   "palette": "Preparation",
+   "plugin": "AlteryxBasePluginsGui.Unique.Unique",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxUnique",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Duplicates",
+    "Unique"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 29,
+    "input_anchor_counts": {
+     "Input": 36
+    },
+    "output_anchor_counts": {
+     "Unique": 34,
+     "Duplicates": 4
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><UniqueFields><Field field=\"{field}\"/></UniqueFields></Configuration>",
+   "amp": "Which duplicate is kept can differ under AMP unless the input is sorted.",
+   "amp_only": false,
+   "common_mistakes": [
+    "Outputs are `Unique` and `Duplicates` (plural). `Duplicate` is wrong."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "sample": {
+   "name": "Sample",
+   "palette": "Preparation",
+   "plugin": "AlteryxBasePluginsGui.Sample.Sample",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxSample",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 64,
+    "input_anchor_counts": {
+     "Input": 135
+    },
+    "output_anchor_counts": {
+     "Output": 141
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Mode>First</Mode><N>{n}</N><GroupFields orderChanged=\"False\"/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "`Mode` values seen in files: `First`, `Last`, `Skip`, `Sample`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "record_id": {
+   "name": "Record ID",
+   "palette": "Preparation",
+   "plugin": "AlteryxBasePluginsGui.RecordID.RecordID",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxRecordID",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 42,
+    "input_anchor_counts": {
+     "Input": 51
+    },
+    "output_anchor_counts": {
+     "Output": 69
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><FieldName>{field}</FieldName><StartValue>1</StartValue><FieldType>Int64</FieldType><FieldSize>8</FieldSize><Position>0</Position></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [],
+   "notes": "",
+   "restricted": null
+  },
+  "data_cleanse_pro": {
+   "name": "Data Cleanse Pro",
+   "palette": "Preparation",
+   "plugin": "AlteryxBasePluginsGui.DataCleansePro.DataCleansePro",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxDataCleanse",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 20,
+    "input_anchor_counts": {
+     "Input": 36
+    },
+    "output_anchor_counts": {
+     "Output": 36
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><RemoveNullRows value=\"False\"/><RemoveNullColumns value=\"False\"/><RemoveTabsLineBreaksAndDuplicates value=\"False\"/><RemoveLeadingAndTrailingWhitespace value=\"True\"/><RemoveAllWhitespaces value=\"False\"/><RemoveHTMLTags value=\"False\"/><RemoveInvisibleCharacters value=\"False\"/><Fields><Field value=\"*Unknown\" selected=\"True\"/></Fields><RemoveLetters value=\"False\"/><RemoveNumbers value=\"False\"/><RemovePunctuation value=\"False\"/><Letters value=\"\"/><Numbers value=\"\"/><Punctuations value=\"\"/><Exceptions value=\"\"/><Checkbox_ReplaceStringColumns value=\"False\"/><Checkbox_ReplaceNumericColumns value=\"False\"/><radioButton_ReplaceNullwithBlanks value=\"True\"/><radioButton_ReplaceBlankswithNulls value=\"False\"/><radioButton_ReplaceNullwithZero value=\"True\"/><radioButton_ReplaceZerowithNulls value=\"False\"/><ReplaceWithBlanks value=\"False\"/><ReplaceWithZero value=\"False\"/><CheckBox_ModifyCase value=\"False\"/><ModifyCase value=\"none\"/></Configuration>",
+   "amp": "AMP only (2025.1+).",
+   "amp_only": true,
+   "common_mistakes": [
+    "Engine entry point is `AlteryxDataCleanse`, not `AlteryxDataCleansePro`.",
+    "Null replacement silently changes control totals; document every rule in the annotation and prefer explicit Formula rules for money fields."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "rank": {
+   "name": "Rank",
+   "palette": "Preparation",
+   "plugin": null,
+   "engine_dll": null,
+   "entry_point": null,
+   "gui_only": false,
+   "inputs": [],
+   "outputs": [],
+   "named_inputs": false,
+   "status": "unverified",
+   "evidence": {
+    "real_files": 0,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {},
+    "in_official_reference": false,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": null,
+   "amp": "AMP only (2024.2+).",
+   "amp_only": true,
+   "common_mistakes": [],
+   "notes": "Alteryx's own sources disagree: the Designer Tools List gives `AlteryxBasePluginsGui.Ranking.Ranking`; the official skill's tool reference gives `AlteryxBasePluginsGui.Rank.Rank`. No real file found. Do not generate until a golden template settles it.",
+   "restricted": null
+  },
+  "join": {
+   "name": "Join",
+   "palette": "Join",
+   "plugin": "AlteryxBasePluginsGui.Join.Join",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxJoin",
+   "gui_only": false,
+   "inputs": [
+    "Left",
+    "Right"
+   ],
+   "outputs": [
+    "Join",
+    "Left",
+    "Right"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 107,
+    "input_anchor_counts": {
+     "Right": 234,
+     "Left": 234
+    },
+    "output_anchor_counts": {
+     "Left": 77,
+     "Right": 43,
+     "Join": 233
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration joinByRecordPos=\"False\"><JoinInfo connection=\"Left\"><Field field=\"{left_key}\"/></JoinInfo><JoinInfo connection=\"Right\"><Field field=\"{right_key}\"/></JoinInfo><SelectConfiguration><Configuration outputConnection=\"Join\"><OrderChanged value=\"False\"/><CommaDecimal value=\"False\"/><SelectFields><SelectField field=\"Right_{right_key}\" selected=\"False\" rename=\"Right_{right_key}\" input=\"Right_\"/><SelectField field=\"*Unknown\" selected=\"True\"/></SelectFields></Configuration></SelectConfiguration></Configuration>",
+   "amp": "AMP uses a hash join, so output is not sorted by key as it was on the original engine. Sort afterwards if order matters.",
+   "amp_only": false,
+   "common_mistakes": [
+    "Inputs are `Left` and `Right`. Outputs are `Join` (matched), `Left` and `Right` (unmatched).",
+    "Leaving the `Left` and `Right` outputs unconnected hides reconciliation breaks. Wire both to a control.",
+    "Multiple key fields: repeat `<Field>` in the same order inside both `JoinInfo` blocks."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "union": {
+   "name": "Union",
+   "palette": "Join",
+   "plugin": "AlteryxBasePluginsGui.Union.Union",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxUnion",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": true,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 86,
+    "input_anchor_counts": {
+     "Input": 430
+    },
+    "output_anchor_counts": {
+     "Output": 202
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><ByName_ErrorMode>Error</ByName_ErrorMode><ByName_OutputMode>All</ByName_OutputMode><Mode>ByName</Mode><SetOutputOrder value=\"True\"/><OutputOrder><Connection>#1</Connection><Connection>#2</Connection></OutputOrder></Configuration>",
+   "amp": "Row order across inputs is not guaranteed under AMP unless `SetOutputOrder` is True. AMP allows at most 32 incoming connections on any tool.",
+   "amp_only": false,
+   "common_mistakes": [
+    "Every incoming connection uses anchor `Input` and carries `name=\"#1\"`, `name=\"#2\"`… on the `<Connection>` element.",
+    "`OutputOrder` lists those connection names. Renaming a connection without updating it breaks the tool.",
+    "`ByName_ErrorMode` values seen: `Warning`, `Ignore`, `Error`. Use `Error` in controlled pipelines so a schema drift stops the run."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "append_fields": {
+   "name": "Append Fields",
+   "palette": "Join",
+   "plugin": "AlteryxBasePluginsGui.AppendFields.AppendFields",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxAppendFields",
+   "gui_only": false,
+   "inputs": [
+    "Source",
+    "Targets"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 52,
+    "input_anchor_counts": {
+     "Source": 77,
+     "Targets": 77
+    },
+    "output_anchor_counts": {
+     "Output": 86
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><CartesianMode>Error</CartesianMode><SelectConfiguration><Configuration outputConnection=\"Output\"><OrderChanged value=\"False\"/><CommaDecimal value=\"False\"/><SelectFields><SelectField field=\"*Unknown\" selected=\"True\"/></SelectFields></Configuration></SelectConfiguration></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Inputs are `Targets` (the large stream) and `Source` (the small one).",
+    "`CartesianMode` values seen: `Error`, `Allow`. Keep `Error` unless the Source is provably a single row."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "find_replace": {
+   "name": "Find Replace",
+   "palette": "Join",
+   "plugin": "AlteryxBasePluginsGui.FindReplace.FindReplace",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxFindReplace",
+   "gui_only": false,
+   "inputs": [
+    "Source",
+    "Targets"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 24,
+    "input_anchor_counts": {
+     "Targets": 40,
+     "Source": 40
+    },
+    "output_anchor_counts": {
+     "Output": 40
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><FieldFind>{target_field}</FieldFind><FieldSearch>{lookup_key_field}</FieldSearch><ReplaceFoundField>{lookup_value_field}</ReplaceFoundField><FindMode>FindWhole</FindMode><NoCase value=\"False\"/><MatchWholeWord value=\"False\"/><ReplaceMode>Replace</ReplaceMode><ReplaceMultipleFound value=\"False\"/><ReplaceAppendFields/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Inputs are `Targets` and `Source`, the same as Append Fields.",
+    "For GL mapping prefer a Join: Find Replace does not surface unmatched keys."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "summarize": {
+   "name": "Summarize",
+   "palette": "Transform",
+   "plugin": "AlteryxSpatialPluginsGui.Summarize.Summarize",
+   "engine_dll": "AlteryxSpatialPluginsEngine.dll",
+   "entry_point": "AlteryxSummarize",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 118,
+    "input_anchor_counts": {
+     "Input": 259
+    },
+    "output_anchor_counts": {
+     "Output": 272
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><SummarizeFields><SummarizeField field=\"{group_field}\" action=\"GroupBy\" rename=\"{group_field}\"/><SummarizeField field=\"{measure}\" action=\"Sum\" rename=\"sum_{measure}\"/><SummarizeField field=\"{measure}\" action=\"Count\" rename=\"row_count\"/></SummarizeFields></Configuration>",
+   "amp": "With Group By, output row order can differ under AMP. 'Concatenate Distinct' is AMP only.",
+   "amp_only": false,
+   "common_mistakes": [
+    "The plugin is in `AlteryxSpatialPluginsGui`, and the engine DLL is `AlteryxSpatialPluginsEngine.dll`. `AlteryxBasePluginsGui.Summarize.Summarize` does not exist.",
+    "Actions seen in files: GroupBy, Sum, Count, CountNonNull, CountDistinct, CountDistinctNonNull, CountBlank, CountNonBlank, Min, Max, Avg, First, Last, Median, StdDev, Percentile, Concat.",
+    "`Count` counts rows including nulls; use `CountNonNull` for populated values."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "cross_tab": {
+   "name": "Cross Tab",
+   "palette": "Transform",
+   "plugin": "AlteryxBasePluginsGui.CrossTab.CrossTab",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxCrossTab",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 44,
+    "input_anchor_counts": {
+     "Input": 68
+    },
+    "output_anchor_counts": {
+     "Output": 71
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><GroupFields><Field field=\"{group_field}\"/></GroupFields><HeaderField field=\"{header_field}\"/><DataField field=\"{value_field}\"/><Methods><Method method=\"Sum\"/></Methods></Configuration>",
+   "amp": "Output order can differ under AMP.",
+   "amp_only": false,
+   "common_mistakes": [
+    "Header values become column names; spaces and symbols become underscores.",
+    "The output schema depends on the data, so follow with a Select that names the expected columns."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "transpose": {
+   "name": "Transpose",
+   "palette": "Transform",
+   "plugin": "AlteryxBasePluginsGui.Transpose.Transpose",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxTranspose",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 31,
+    "input_anchor_counts": {
+     "Input": 58
+    },
+    "output_anchor_counts": {
+     "Output": 57
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><ErrorWarn>Warn</ErrorWarn><KeyFields><Field field=\"{key_field}\"/></KeyFields><DataFields><Field field=\"{data_field}\" selected=\"True\"/><Field field=\"*Unknown\" selected=\"False\"/></DataFields></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Output columns are the key fields plus `Name` and `Value`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "test": {
+   "name": "Test",
+   "palette": "Developer",
+   "plugin": "AlteryxBasePluginsGui.Test.Test",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxTest",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "named_inputs": true,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 11,
+    "input_anchor_counts": {
+     "Input": 22
+    },
+    "output_anchor_counts": {},
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Tests><Test><Name>{test_name}</Name><Connection>#1</Connection><Type>ExpAll</Type><Value>{expression}</Value></Test></Tests><DontReportSubsequent value=\"True\"/></Configuration>",
+   "amp": "Under AMP, every connected input must have at least one test or the tool errors.",
+   "amp_only": false,
+   "common_mistakes": [
+    "Incoming connections are named (`#1`, `#2`…) and each `<Test>` refers to one by `<Connection>`.",
+    "Type codes seen in files: `ExpAll` (expression true for all records) and `RecCountValue` (record count equals value). The codes for the other two documented test types are UNVERIFIED.",
+    "A failed test raises an error; with Cancel Running Workflow on Error it stops the run."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "message": {
+   "name": "Message",
+   "palette": "Developer",
+   "plugin": "AlteryxBasePluginsGui.Message.Message",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxMessage",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 37,
+    "input_anchor_counts": {
+     "Input": 69
+    },
+    "output_anchor_counts": {
+     "Output": 48
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><When>Filter</When><Filter>{condition}</Filter><Type>Error</Type><Priority>High</Priority><Transient>False</Transient><MessageExpression>{message_expression}</MessageExpression></Configuration>",
+   "amp": "'After All Down Stream Tools Have Completed' is not supported on AMP.",
+   "amp_only": false,
+   "common_mistakes": [
+    "`When` values seen: `First`, `Filter`, `Last`, `All`. `Type` values seen: `Message`, `Warning`, `Error`, `ErrorStop`.",
+    "`MessageExpression` is an expression, so literal text needs quotes.",
+    "Records pass through regardless; it has an `Output` anchor."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "expect_equal": {
+   "name": "Expect Equal",
+   "palette": "Developer",
+   "plugin": "AlteryxBasePluginsGui.ExpectEqual.ExpectEqual",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxExpectEqual",
+   "gui_only": false,
+   "inputs": [
+    "Actual",
+    "Expected"
+   ],
+   "outputs": [],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 1,
+    "input_anchor_counts": {
+     "Expected": 2,
+     "Actual": 2
+    },
+    "output_anchor_counts": {},
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration/>",
+   "amp": "AMP only (2024.1+). On the original engine the tool is a macro (`ExpectEqual.yxmc`).",
+   "amp_only": true,
+   "common_mistakes": [
+    "Inputs are `Expected` and `Actual`; there are no outputs and no configuration.",
+    "Fixed Decimal only matches Fixed Decimal, and floats must be exactly equal. Round before comparing."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "dynamic_rename": {
+   "name": "Dynamic Rename",
+   "palette": "Developer",
+   "plugin": "AlteryxBasePluginsGui.DynamicRename.DynamicRename",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxDynamicRename",
+   "gui_only": false,
+   "inputs": [
+    "Source",
+    "Targets"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "partial",
+   "evidence": {
+    "real_files": 18,
+    "input_anchor_counts": {
+     "Targets": 27,
+     "Source": 15
+    },
+    "output_anchor_counts": {
+     "Output": 30
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><RenameMode>Formula</RenameMode><Fields orderChanged=\"False\"><Field name=\"*Unknown\"/></Fields><Expression>{expression}</Expression></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Inputs are `Targets` and `Source` in files (the main stream goes to `Targets`).",
+    "Only the `RightInputRows` mode was seen in full; the `Formula` mode template above is assembled from that shape and is UNVERIFIED."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "control_container": {
+   "name": "Control Container",
+   "palette": "Developer",
+   "plugin": "AlteryxGuiToolkit.ControlContainer.ControlContainer",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxCtrlContainer",
+   "gui_only": false,
+   "inputs": [
+    "Control"
+   ],
+   "outputs": [
+    "Log"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 2,
+    "input_anchor_counts": {
+     "Control": 2
+    },
+    "output_anchor_counts": {},
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": [
+     "Log"
+    ]
+   },
+   "config_template": "<Configuration><Caption>{caption}</Caption><Style TextColor=\"#314c4a\" FillColor=\"#ecf2f2\" BorderColor=\"#314c4a\" Transparency=\"25\" Margin=\"25\"/><Disabled value=\"False\"/><SuppressErrorsDesignTime>Error</SuppressErrorsDesignTime><SuppressErrorsRunTime>Error</SuppressErrorsRunTime><Folded value=\"False\"/></Configuration>",
+   "amp": "AMP only (2023.1+); errors if AMP is off.",
+   "amp_only": true,
+   "common_mistakes": [
+    "Unlike Tool Container it has EngineSettings (`AlteryxCtrlContainer`).",
+    "Input anchor is `Control` (verified in files). The logging output anchor is `Log` per Alteryx's reference only.",
+    "In-DB connections cannot cross the container boundary. Interface tools are not supported inside."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "tool_container": {
+   "name": "Tool Container",
+   "palette": "Documentation",
+   "plugin": "AlteryxGuiToolkit.ToolContainer.ToolContainer",
+   "engine_dll": null,
+   "entry_point": null,
+   "gui_only": true,
+   "inputs": [],
+   "outputs": [],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 112,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {},
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Caption>{caption}</Caption><Style TextColor=\"#314c4a\" FillColor=\"#ecf2f2\" BorderColor=\"#314c4a\" Transparency=\"25\" Margin=\"25\"/><Disabled value=\"False\"/><Folded value=\"False\"/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "No EngineSettings element.",
+    "Children go in `<ChildNodes>` after `</Properties>`; their connections stay in the root `<Connections>`.",
+    "`Position` carries `width` and `height`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "comment": {
+   "name": "Comment",
+   "palette": "Documentation",
+   "plugin": "AlteryxGuiToolkit.TextBox.TextBox",
+   "engine_dll": null,
+   "entry_point": null,
+   "gui_only": true,
+   "inputs": [],
+   "outputs": [],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 60,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {},
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Text>{text}</Text><Font name=\"Arial\" size=\"8.25\" style=\"0\"/><TextColor name=\"Black\"/><FillColor name=\"White\"/><Shape shape=\"0\"/><Justification Justification=\"0\"/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Not to be confused with the Text Box interface tool (`AlteryxGuiToolkit.Questions.TextBox.QuestionTextBox`).",
+    "No EngineSettings element. `Position` carries `width` and `height`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "macro_input": {
+   "name": "Macro Input",
+   "palette": "Interface",
+   "plugin": "AlteryxBasePluginsGui.MacroInput.MacroInput",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxMacroInput",
+   "gui_only": false,
+   "inputs": [],
+   "outputs": [
+    "Output",
+    "Question"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 196,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {
+     "Output": 319,
+     "Question": 44
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><UseFileInput value=\"False\"/><Name>{anchor_name}</Name><Abbrev/><ShowFieldMap value=\"False\"/><Optional value=\"False\"/><TextInput><Configuration><NumRows value=\"1\"/><Fields><Field name=\"{field}\"/></Fields><Data><r><c>{value}</c></r></Data></Configuration></TextInput></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "`<Name>` becomes the anchor name on the calling workflow's macro node (verified across 459 caller connections).",
+    "The embedded Text Input is the template that defines the expected schema."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "macro_output": {
+   "name": "Macro Output",
+   "palette": "Interface",
+   "plugin": "AlteryxBasePluginsGui.MacroOutput.MacroOutput",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxMacroOutput",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 194,
+    "input_anchor_counts": {
+     "Input": 228
+    },
+    "output_anchor_counts": {},
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Name>{anchor_name}</Name><Abbrev/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "`<Name>` becomes the output anchor name on the calling workflow's macro node."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "control_param": {
+   "name": "Control Parameter",
+   "palette": "Interface",
+   "plugin": "AlteryxGuiToolkit.Questions.ControlParam.ControlParam",
+   "engine_dll": null,
+   "entry_point": null,
+   "gui_only": true,
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 15,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {
+     "Question": 17
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration/>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Its presence makes the macro a batch macro; the root needs a `<BatchMacro>` block in `RuntimeProperties`.",
+    "Node configuration is empty. The definition lives in root `RuntimeProperties/Questions`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "action": {
+   "name": "Action",
+   "palette": "Interface",
+   "plugin": "AlteryxGuiToolkit.Action.Action",
+   "engine_dll": null,
+   "entry_point": null,
+   "gui_only": true,
+   "inputs": [
+    "Question"
+   ],
+   "outputs": [
+    "Action"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 76,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {
+     "Action": 390
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": [
+     "Question"
+    ]
+   },
+   "config_template": "<Configuration/>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Node configuration is empty. The behaviour lives in root `RuntimeProperties/Actions`.",
+    "Input anchor `Question`, output anchor `Action`; the destination tool receives it on an `Action` anchor."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "date": {
+   "name": "Date",
+   "palette": "Interface",
+   "plugin": "AlteryxGuiToolkit.Questions.Date.Date",
+   "engine_dll": null,
+   "entry_point": null,
+   "gui_only": true,
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "named_inputs": false,
+   "status": "partial",
+   "evidence": {
+    "real_files": 1,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {},
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": [
+     "Question"
+    ]
+   },
+   "config_template": "<Configuration/>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Seen in one real app only. Returns `yyyy-MM-dd`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "drop_down": {
+   "name": "Drop Down",
+   "palette": "Interface",
+   "plugin": "AlteryxGuiToolkit.Questions.DropDownListBox.DropDown",
+   "engine_dll": null,
+   "entry_point": null,
+   "gui_only": true,
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 25,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {
+     "Question": 57
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration/>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "The question `Type` in `RuntimeProperties` is `ListBox`, not `DropDown`.",
+    "Manual values are newline-separated inside CDATA, each `Value` or `Display:Value`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "text_box": {
+   "name": "Text Box",
+   "palette": "Interface",
+   "plugin": "AlteryxGuiToolkit.Questions.TextBox.QuestionTextBox",
+   "engine_dll": null,
+   "entry_point": null,
+   "gui_only": true,
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 42,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {
+     "Question": 184
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration/>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Class name is `QuestionTextBox`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "tab": {
+   "name": "Tab (interface container)",
+   "palette": "Interface",
+   "plugin": "AlteryxGuiToolkit.Questions.Tab.Tab",
+   "engine_dll": null,
+   "entry_point": null,
+   "gui_only": true,
+   "inputs": [],
+   "outputs": [],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 231,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {},
+    "in_official_reference": false,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": null,
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [],
+   "notes": "Designer adds one Tab node at position 0,0 in every macro and app; questions nest under it in `RuntimeProperties`. The node has no Configuration element.",
+   "restricted": null
+  },
+  "connect_indb": {
+   "name": "Connect In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInInput.LockInInput",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInInput",
+   "gui_only": false,
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 15,
+    "input_anchor_counts": {},
+    "output_anchor_counts": {
+     "Output": 31
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Connection>{indb_connection_name}</Connection><Query>{sql}</Query></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "`<Connection>` holds the *name* of a saved In-DB connection, not a connection string. Files also show raw `odbc:DSN=…`, which policy forbids.",
+    "Put the WHERE clause and column list in `<Query>`; never `SELECT *` on a wide table."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "filter_indb": {
+   "name": "Filter In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInFilter.LockInFilter",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInFilter",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "False",
+    "True"
+   ],
+   "named_inputs": false,
+   "status": "partial",
+   "evidence": {
+    "real_files": 9,
+    "input_anchor_counts": {
+     "Input": 9
+    },
+    "output_anchor_counts": {
+     "True": 9
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": [
+     "False"
+    ]
+   },
+   "config_template": "<Configuration><Mode>Simple</Mode><Simple><Field>{field}</Field><Operator>&gt;</Operator><Operands><Operand>{value}</Operand></Operands></Simple><ValidateBeforeRun value=\"True\"/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Only Simple mode was seen in files. The Custom-mode shape is UNVERIFIED; put custom predicates in the Connect In-DB query instead.",
+    "Expressions are the database's SQL, not Alteryx functions."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "formula_indb": {
+   "name": "Formula In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInFormula.LockInFormula",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInFormula",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 8,
+    "input_anchor_counts": {
+     "Input": 9
+    },
+    "output_anchor_counts": {
+     "Output": 9
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><ValidateBeforeRun value=\"True\"/><FormulaFields><FormulaField field=\"{field}\" type=\"{type}\" expression=\"{sql_expression}\"/></FormulaFields></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "The expression is Snowflake SQL with double-quoted identifiers, not Alteryx formula syntax.",
+    "Attribute order in files is `field`, `type`, `expression`; no `size`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "join_indb": {
+   "name": "Join In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInJoin.LockInJoin",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInJoin",
+   "gui_only": false,
+   "inputs": [
+    "Left",
+    "Right"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 6,
+    "input_anchor_counts": {
+     "Right": 7,
+     "Left": 7
+    },
+    "output_anchor_counts": {
+     "Output": 9
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><JoinMode>INNER</JoinMode><JoinFields><JoinInfo connection=\"Left\"><Field field=\"{left_key}\"/></JoinInfo><JoinInfo connection=\"Right\"><Field field=\"{right_key}\"/></JoinInfo></JoinFields></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "One `Output` anchor only; there are no unmatched outputs. Use `FULL` and test for nulls to find breaks.",
+    "`JoinMode` values seen: `INNER`, `FULL`. `LEFT` and `RIGHT` are UNVERIFIED spellings.",
+    "Both inputs must use the same In-DB connection."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "summarize_indb": {
+   "name": "Summarize In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInSummarize.LockInSummarize",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInSummarize",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 5,
+    "input_anchor_counts": {
+     "Input": 6
+    },
+    "output_anchor_counts": {
+     "Output": 6
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><SummarizeFields><SummarizeField field=\"{group_field}\" action=\"GroupBy\" rename=\"{group_field}\"/><SummarizeField field=\"{measure}\" action=\"Sum\" rename=\"sum_{measure}\"/></SummarizeFields></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Only `GroupBy` and `Sum` were seen in files for the In-DB version; other actions are UNVERIFIED there."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "select_indb": {
+   "name": "Select In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInSelect.LockInSelect",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInSelect",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 6,
+    "input_anchor_counts": {
+     "Input": 6
+    },
+    "output_anchor_counts": {
+     "Output": 11
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><OrderChanged value=\"False\"/><CommaDecimal value=\"False\"/><SelectFields><SelectField field=\"{field}\" selected=\"True\" rename=\"{new_name}\"/><SelectField field=\"*Unknown\" selected=\"False\"/></SelectFields></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "No type changes in the In-DB Select; cast in SQL or with Formula In-DB."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "union_indb": {
+   "name": "Union In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInUnion.LockInUnion",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInUnion",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": true,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 6,
+    "input_anchor_counts": {
+     "Input": 12
+    },
+    "output_anchor_counts": {
+     "Output": 10
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Mode>ByName</Mode><FieldMode>All</FieldMode></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Incoming connections are named `#1`, `#2`… like the standard Union.",
+    "`FieldMode` values seen: `All`, `Subset`."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "sample_indb": {
+   "name": "Sample In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInSample.LockInSample",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInSample",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "partial",
+   "evidence": {
+    "real_files": 1,
+    "input_anchor_counts": {
+     "Input": 1
+    },
+    "output_anchor_counts": {
+     "Output": 1
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Mode>First</Mode><N>{n}</N><Sort value=\"False\"/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [],
+   "notes": "",
+   "restricted": null
+  },
+  "stream_in": {
+   "name": "Data Stream In",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInStreamIn.LockInStreamIn",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInStreamIn",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 3,
+    "input_anchor_counts": {
+     "Input": 3
+    },
+    "output_anchor_counts": {
+     "Output": 3
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Connection>{indb_connection_name}</Connection><CreateMode>TempTable</CreateMode><Table/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Only `TempTable` was seen in files. Codes for 'Create New Table' and 'Overwrite Table (Drop)' are UNVERIFIED.",
+    "Uses the In-DB connection's Write driver, which is where the Snowflake Bulk Loader is configured."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "stream_out": {
+   "name": "Data Stream Out",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInStreamOut.LockInStreamOut",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInStreamOut",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 3,
+    "input_anchor_counts": {
+     "Input": 3
+    },
+    "output_anchor_counts": {
+     "Output": 3
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><Sort value=\"False\"/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "This is where data leaves Snowflake. Aggregate and filter before it."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "write_indb": {
+   "name": "Write Data In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInOutput.LockInOutput",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInOutput",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 2,
+    "input_anchor_counts": {
+     "Input": 2
+    },
+    "output_anchor_counts": {
+     "Output": 1
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><FormatSpecificOptions/><Table>{table}</Table><CreateMode>Overwrite</CreateMode></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "`CreateMode` codes seen in files: `Create` (Create New Table) and `Overwrite` (Overwrite Table (Drop)). The codes for Append Existing, Delete Data & Append and Create Temporary Table are UNVERIFIED.",
+    "Update Rows, Delete Rows and Merge Tables are not documented for Snowflake.",
+    "Not affected by 'Disable All Tools that Write Output'."
+   ],
+   "notes": "",
+   "restricted": null
+  },
+  "browse_indb": {
+   "name": "Browse In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInBrowse.LockInBrowse",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInBrowse",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "named_inputs": false,
+   "status": "partial",
+   "evidence": {
+    "real_files": 12,
+    "input_anchor_counts": {
+     "Input": 26
+    },
+    "output_anchor_counts": {},
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><FirstNRecords>100</FirstNRecords><UseCache value=\"False\"/></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [
+    "Saved files carry user-profile temp paths; never copy them."
+   ],
+   "notes": "",
+   "restricted": "no-prod"
+  },
+  "dynamic_output_indb": {
+   "name": "Dynamic Output In-DB",
+   "palette": "In-Database",
+   "plugin": "LockInGui.LockInDynamicOutput.LockInDynamicOutput",
+   "engine_dll": "LockInEngine.dll",
+   "entry_point": "AlteryxLockInDynamicOutput",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "partial",
+   "evidence": {
+    "real_files": 2,
+    "input_anchor_counts": {
+     "Input": 2
+    },
+    "output_anchor_counts": {
+     "Output": 2
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": "<Configuration><OutputFields>Query&#10;Connection Name&#10;</OutputFields></Configuration>",
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [],
+   "notes": "Emits the generated SQL as a record; useful as run evidence. The field-list separator inside `OutputFields` was not confirmed.",
+   "restricted": null
+  },
+  "run_command": {
+   "name": "Run Command",
+   "palette": "Developer",
+   "plugin": "AlteryxBasePluginsGui.RunCommand.RunCommand",
+   "engine_dll": "AlteryxBasePluginsEngine.dll",
+   "entry_point": "AlteryxRunCommand",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 11,
+    "input_anchor_counts": {
+     "Input": 12
+    },
+    "output_anchor_counts": {
+     "Output": 11
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": null,
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [],
+   "notes": "",
+   "restricted": "prohibited"
+  },
+  "python": {
+   "name": "Python",
+   "palette": "Developer",
+   "plugin": "JupyterCode",
+   "engine_dll": "AlteryxJupyterPluginEngine.dll",
+   "entry_point": "AlteryxJupyter",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output1",
+    "Output2",
+    "Output3",
+    "Output4",
+    "Output5"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 8,
+    "input_anchor_counts": {
+     "Input": 6
+    },
+    "output_anchor_counts": {
+     "Output1": 7
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": [
+     "Output2",
+     "Output3",
+     "Output4",
+     "Output5"
+    ]
+   },
+   "config_template": null,
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [],
+   "notes": "",
+   "restricted": "approval"
+  },
+  "r": {
+   "name": "R",
+   "palette": "Developer",
+   "plugin": "AlteryxRPluginGui.R",
+   "engine_dll": "AlteryxRPluginEngine.dll",
+   "entry_point": "AlteryxR",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output1",
+    "Output2",
+    "Output3",
+    "Output4",
+    "Output5"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 2,
+    "input_anchor_counts": {
+     "Input": 3
+    },
+    "output_anchor_counts": {
+     "Output1": 1
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": [
+     "Output2",
+     "Output3",
+     "Output4",
+     "Output5"
+    ]
+   },
+   "config_template": null,
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [],
+   "notes": "",
+   "restricted": "approval"
+  },
+  "download": {
+   "name": "Download",
+   "palette": "Developer",
+   "plugin": "AlteryxConnectorGui.Download.Download",
+   "engine_dll": "AlteryxConnectorEngine.dll",
+   "entry_point": "AlteryxDownload",
+   "gui_only": false,
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "named_inputs": false,
+   "status": "real-file",
+   "evidence": {
+    "real_files": 36,
+    "input_anchor_counts": {
+     "Input": 49
+    },
+    "output_anchor_counts": {
+     "Output": 56
+    },
+    "in_official_reference": true,
+    "anchors_from_official_reference_only": []
+   },
+   "config_template": null,
+   "amp": "",
+   "amp_only": false,
+   "common_mistakes": [],
+   "notes": "",
+   "restricted": "approval"
+  }
+ },
+ "known_plugins": {
+  "AdobeAnalytics": {
+   "name": "Adobe Analytics",
+   "inputs": [],
+   "outputs": [
+    "Report",
+    "API Response"
+   ],
+   "source": "official-reference"
+  },
+  "AlteryxBasePluginsGui.APIOutput.APIOutput": {
+   "name": "API Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect": {
+   "name": "Select",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.AppendFields.AppendFields": {
+   "name": "Append Fields",
+   "inputs": [
+    "Targets",
+    "Source"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Arrange.Arrange": {
+   "name": "Arrange",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.AutoField.AutoField": {
+   "name": "Auto Field",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.BasicDataProfile.BasicDataProfile": {
+   "name": "Basic Data Profile",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.BlobConvert.BlobConvert": {
+   "name": "Blob Convert",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.BlobInput.BlobInput": {
+   "name": "Blob Input",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.BlobOutput.BlobOutput": {
+   "name": "Blob Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.BlockUntilDone.BlockUntilDone": {
+   "name": "Block Until Done",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Output2",
+    "Output3"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.BrowseV2.BrowseV2": {
+   "name": "Browse",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.CrossTab.CrossTab": {
+   "name": "Cross Tab",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.DataCleansePro.DataCleansePro": {
+   "name": "Data Cleanse Pro",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.DateTime.DateTime": {
+   "name": "DateTime",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.DbFileInput.DbFileInput": {
+   "name": "Input Data",
+   "inputs": [
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.DbFileOutput.DbFileOutput": {
+   "name": "Output Data",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Detour.Detour": {
+   "name": "Detour",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Left",
+    "Right"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.DetourEnd.DetourEnd": {
+   "name": "Detour End",
+   "inputs": [
+    "Left",
+    "Right",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Directory.Directory": {
+   "name": "Directory",
+   "inputs": [
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.DynamicInput.DynamicInput": {
+   "name": "Dynamic Input",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.DynamicRename.DynamicRename": {
+   "name": "Dynamic Rename",
+   "inputs": [
+    "Targets",
+    "Source"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.DynamicReplace.DynamicReplace": {
+   "name": "Dynamic Replace",
+   "inputs": [
+    "Input",
+    "Expressions"
+   ],
+   "outputs": [
+    "Output",
+    "Counts"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.DynamicSelect.DynamicSelect": {
+   "name": "Dynamic Select",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.ExpectEqual.ExpectEqual": {
+   "name": "Expect Equal",
+   "inputs": [
+    "Expected",
+    "Actual"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.FieldInfo.FieldInfo": {
+   "name": "Field Info",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Filter.Filter": {
+   "name": "Filter",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "True",
+    "False"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.FindReplace.FindReplace": {
+   "name": "Find Replace",
+   "inputs": [
+    "Targets",
+    "Source"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Formula.Formula": {
+   "name": "Formula",
+   "inputs": [
+    "Input",
+    "Question",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.FuzzyMatch.FuzzyMatch": {
+   "name": "Fuzzy Match",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.GenerateRows.GenerateRows": {
+   "name": "Generate Rows",
+   "inputs": [
+    "Input",
+    "Question",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.JSONBuild.JSONBuild": {
+   "name": "JSON Build",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "AlteryxBasePluginsGui.JSONParse.JSONParse": {
+   "name": "JSON Parse",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Join.Join": {
+   "name": "Join",
+   "inputs": [
+    "Left",
+    "Right",
+    "Action"
+   ],
+   "outputs": [
+    "Left",
+    "Right",
+    "Join"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.JoinMultiple.JoinMultiple": {
+   "name": "Join Multiple",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.MacroInput.MacroInput": {
+   "name": "Macro Input",
+   "inputs": [],
+   "outputs": [
+    "Output",
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.MacroOutput.MacroOutput": {
+   "name": "Macro Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.MakeColumns.MakeColumns": {
+   "name": "Make Columns",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.MakeGroup.MakeGroup": {
+   "name": "Make Group",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Message.Message": {
+   "name": "Message",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.MultiFieldFormula.MultiFieldFormula": {
+   "name": "Multi-Field Formula",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.MultiRowFormula.MultiRowFormula": {
+   "name": "Multi-Row Formula",
+   "inputs": [
+    "Input",
+    "Action",
+    "Question"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.PearsonCorrelation.PearsonCorrelation": {
+   "name": "Pearson Correlation",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Rank.Rank": {
+   "name": "Rank",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "AlteryxBasePluginsGui.RecordID.RecordID": {
+   "name": "Record ID",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.RegEx.RegEx": {
+   "name": "RegEx",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.RunCommand.RunCommand": {
+   "name": "Run Command",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.RunningTotal.RunningTotal": {
+   "name": "Running Total",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Sample.Sample": {
+   "name": "Sample",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Sort.Sort": {
+   "name": "Sort",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Test.Test": {
+   "name": "Test",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.TextInput.TextInput": {
+   "name": "Text Input",
+   "inputs": [
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.TextToColumns.TextToColumns": {
+   "name": "Text To Columns",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Throttle.Throttle": {
+   "name": "Throttle",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "AlteryxBasePluginsGui.Tile.Tile": {
+   "name": "Tile",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Transpose.Transpose": {
+   "name": "Transpose",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Union.Union": {
+   "name": "Union",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.Unique.Unique": {
+   "name": "Unique",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Unique",
+    "Duplicates"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxBasePluginsGui.XMLParse.XMLParse": {
+   "name": "XML Parse",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxConnectorGui.AmazonS3Download.AmazonS3Download": {
+   "name": "Amazon S3 Download",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxConnectorGui.AmazonS3Upload.AmazonS3Upload": {
+   "name": "Amazon S3 Upload",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxConnectorGui.Download.Download": {
+   "name": "Download",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxConnectorGui.MongoInput.MongoInput": {
+   "name": "MongoInput",
+   "inputs": [
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "real-file"
+  },
+  "AlteryxGuiToolkit.Action.Action": {
+   "name": "Action",
+   "inputs": [
+    "Question",
+    "Condition"
+   ],
+   "outputs": [
+    "Action"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Condition.Condition": {
+   "name": "Condition",
+   "inputs": [
+    "Question"
+   ],
+   "outputs": [
+    "True Connection",
+    "False Connection",
+    "True Condition",
+    "False Condition"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.ControlContainer.ControlContainer": {
+   "name": "Control Container",
+   "inputs": [
+    "Control"
+   ],
+   "outputs": [
+    "Log"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Error.Error": {
+   "name": "Error Message",
+   "inputs": [
+    "Question"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.HtmlBox.HtmlBox": {
+   "name": "Explorer Box",
+   "inputs": [],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.CheckBoxGroup.CheckBoxGroup": {
+   "name": "Check Box",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.ControlParam.ControlParam": {
+   "name": "Control Parameter",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.Date.Date": {
+   "name": "Date",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.DcmConnection.QuestionDcmConnection": {
+   "name": "DCM Connection",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference"
+  },
+  "AlteryxGuiToolkit.Questions.DropDownListBox.DropDown": {
+   "name": "Drop Down",
+   "inputs": [
+    "Question Input"
+   ],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.DropDownListBox.ListBox": {
+   "name": "List Box",
+   "inputs": [
+    "Question Input"
+   ],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.FileBrowse.FileBrowse": {
+   "name": "File Browse",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.FolderBrowse.FolderBrowse": {
+   "name": "Folder Browse",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.Label.Label": {
+   "name": "Label",
+   "inputs": [],
+   "outputs": [],
+   "source": "real-file"
+  },
+  "AlteryxGuiToolkit.Questions.LabelGroup.LabelGroup": {
+   "name": "LabelGroup",
+   "inputs": [],
+   "outputs": [],
+   "source": "real-file"
+  },
+  "AlteryxGuiToolkit.Questions.Link.Link": {
+   "name": "Link",
+   "inputs": [],
+   "outputs": [],
+   "source": "real-file"
+  },
+  "AlteryxGuiToolkit.Questions.Map.Map": {
+   "name": "Map",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference"
+  },
+  "AlteryxGuiToolkit.Questions.NumericUpDown.NumericUpDown": {
+   "name": "Numeric Up Down",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.RadioButtonGroup.RadioButtonGroup": {
+   "name": "Radio Button",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.Tab.Tab": {
+   "name": "Tab",
+   "inputs": [],
+   "outputs": [],
+   "source": "real-file"
+  },
+  "AlteryxGuiToolkit.Questions.TextBox.QuestionTextBox": {
+   "name": "Text Box",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.Questions.Tree.Tree": {
+   "name": "Tree",
+   "inputs": [],
+   "outputs": [
+    "Question"
+   ],
+   "source": "official-reference"
+  },
+  "AlteryxGuiToolkit.TextBox.TextBox": {
+   "name": "Comment",
+   "inputs": [],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxGuiToolkit.ToolContainer.ToolContainer": {
+   "name": "Tool Container",
+   "inputs": [
+    "Action"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxRPluginGui.R": {
+   "name": "R",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output1",
+    "Output2",
+    "Output3",
+    "Output4",
+    "Output5"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxReportChartGui.AlteryxReportChartGui": {
+   "name": "AlteryxReportChartGui",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "real-file"
+  },
+  "AlteryxSpatialPluginsGui.Buffer.Buffer": {
+   "name": "Buffer",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.CreatePoints.CreatePoints": {
+   "name": "Create Points",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.Distance.Distance": {
+   "name": "Distance",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.FindNearest.FindNearest": {
+   "name": "Find Nearest",
+   "inputs": [
+    "Targets",
+    "Universe"
+   ],
+   "outputs": [
+    "Matched",
+    "Unmatched"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.Generalize.Generalize": {
+   "name": "Generalize",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.MakeGrid.MakeGrid": {
+   "name": "Make Grid",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "AlteryxSpatialPluginsGui.MapInput.MapInput": {
+   "name": "Map Input",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.PolyBuild.PolyBuild": {
+   "name": "Poly-Build",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.PolySplit.PolySplit": {
+   "name": "Poly-Split",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.ReportMap.ReportMap": {
+   "name": "Report Map",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.Smooth.Smooth": {
+   "name": "Smooth",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.SpatialInfo.SpatialInfo": {
+   "name": "Spatial Info",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.SpatialMatch.SpatialMatch": {
+   "name": "Spatial Match",
+   "inputs": [
+    "Targets",
+    "Universe"
+   ],
+   "outputs": [
+    "Matched",
+    "Unmatched"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.SpatialProcess.SpatialProcess": {
+   "name": "Spatial Process",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.Summarize.Summarize": {
+   "name": "Summarize",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AlteryxSpatialPluginsGui.TradeArea.TradeArea": {
+   "name": "Trade Area",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "AnaplanInput": {
+   "name": "Anaplan Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "AnaplanOutput": {
+   "name": "Anaplan Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "AutoInsightsUploader": {
+   "name": "Auto Insights Uploader",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "AutoML": {
+   "name": "AutoML",
+   "inputs": [
+    "Data"
+   ],
+   "outputs": [
+    "Model"
+   ],
+   "source": "real-file"
+  },
+  "Barcode": {
+   "name": "Barcode",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Base64_Encoder.yxmc": {
+   "name": "Base64 Encoder",
+   "inputs": [
+    "Macro Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "BoxInput": {
+   "name": "Box Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "BoxOutput": {
+   "name": "Box Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "BuildFeatures": {
+   "name": "Build Features",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "CalgaryLoadersGui.CalgaryLoader.CalgaryLoader": {
+   "name": "Calgary Loader",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "CalgaryPluginsGui.CalgaryCrossCount.CalgaryCrossCount": {
+   "name": "Calgary Cross Count",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "CalgaryPluginsGui.CalgaryCrossCountAppend.CalgaryCrossCountAppend": {
+   "name": "Calgary Cross Count Append",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "CalgaryPluginsGui.CalgaryInput.CalgaryInput": {
+   "name": "Calgary Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "CalgaryPluginsGui.CalgaryJoin.CalgaryJoin": {
+   "name": "Calgary Join",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "Classification": {
+   "name": "Classification",
+   "inputs": [
+    "Model"
+   ],
+   "outputs": [
+    "Model"
+   ],
+   "source": "official-reference"
+  },
+  "Cleanse.yxmc": {
+   "name": "Data Cleansing",
+   "inputs": [
+    "Input2"
+   ],
+   "outputs": [
+    "Output26"
+   ],
+   "source": "official-reference"
+  },
+  "CognitiveServicesTextAnalytics": {
+   "name": "Cognitive Services Text Analytics",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "StandardOutput"
+   ],
+   "source": "official-reference"
+  },
+  "ConnectJsonBuilder": {
+   "name": "ConnectJsonBuilder",
+   "inputs": [
+    "TabularData"
+   ],
+   "outputs": [
+    "Json"
+   ],
+   "source": "real-file"
+  },
+  "ConnectOutput": {
+   "name": "ConnectOutput",
+   "inputs": [
+    "T1"
+   ],
+   "outputs": [],
+   "source": "real-file"
+  },
+  "CountRecords.yxmc": {
+   "name": "Count Records",
+   "inputs": [
+    "Input8"
+   ],
+   "outputs": [
+    "Output9"
+   ],
+   "source": "official-reference"
+  },
+  "DataHealth": {
+   "name": "Data Health",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Scores",
+    "Report",
+    "Outliers"
+   ],
+   "source": "official-reference"
+  },
+  "DataverseInput": {
+   "name": "Dataverse Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "DataverseOutput": {
+   "name": "Dataverse Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "DateTimeNow": {
+   "name": "Date Time Now",
+   "inputs": [],
+   "outputs": [
+    "DTN"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "Decision_Tree/Supporting_Macros/Decision_Tree.yxmc": {
+   "name": "Decision Tree",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Reports",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "FeatureTypes": {
+   "name": "Feature Types",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Fit": {
+   "name": "Fit",
+   "inputs": [
+    "Model"
+   ],
+   "outputs": [
+    "Model"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "FooterMacro.yxmc": {
+   "name": "Report Footer",
+   "inputs": [
+    "Report Layout"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "GoogleAnalytics4Input": {
+   "name": "Google Analytics 4 Input",
+   "inputs": [],
+   "outputs": [
+    "Output1",
+    "Output2"
+   ],
+   "source": "official-reference"
+  },
+  "GoogleDriveInput": {
+   "name": "Google Drive Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "GoogleDriveOutput": {
+   "name": "Google Drive Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "HeatMap.yxmc": {
+   "name": "Heat Map",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output80"
+   ],
+   "source": "official-reference"
+  },
+  "ImageOutput": {
+   "name": "Image Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "ImageProcessing": {
+   "name": "Image Processing",
+   "inputs": [
+    "Input",
+    "Optional"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "ImageProfile": {
+   "name": "Image Profile",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "ImageRecognition": {
+   "name": "Image Recognition",
+   "inputs": [
+    "Training",
+    "Validation"
+   ],
+   "outputs": [
+    "ModelOutput",
+    "EvaluationMetrics",
+    "ModelReport"
+   ],
+   "source": "official-reference"
+  },
+  "ImageTemplate": {
+   "name": "Image Template",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "ImageToText": {
+   "name": "Image to Text",
+   "inputs": [
+    "dataInput",
+    "templateInput"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Imputation_v3.yxmc": {
+   "name": "Imputation",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Insights": {
+   "name": "Insights",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "real-file"
+  },
+  "JupyterCode": {
+   "name": "Python",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output1",
+    "Output2",
+    "Output3",
+    "Output4",
+    "Output5"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "KeyValuePairExtraction": {
+   "name": "Key-Value Pair Extraction",
+   "inputs": [
+    "Data",
+    "Keys"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "LLMOverride": {
+   "name": "LLM Override",
+   "inputs": [],
+   "outputs": [
+    "ModelConfig"
+   ],
+   "source": "official-reference"
+  },
+  "LLMOverride_1_0": {
+   "name": "LLMOverride_1_0",
+   "inputs": [],
+   "outputs": [
+    "ModelConfig"
+   ],
+   "source": "real-file"
+  },
+  "Legend_Builder.yxmc": {
+   "name": "Map Legend Builder",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Legend_Splitter.yxmc": {
+   "name": "Map Legend Splitter",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Linear_Regression": {
+   "name": "Linear_Regression",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "real-file"
+  },
+  "LockInGui.LockInBrowse.LockInBrowse": {
+   "name": "Browse In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInDynamicInput.LockInDynamicInput": {
+   "name": "Dynamic Input In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "LockInGui.LockInDynamicOutput.LockInDynamicOutput": {
+   "name": "Dynamic Output In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInFilter.LockInFilter": {
+   "name": "Filter In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "True",
+    "False"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInFormula.LockInFormula": {
+   "name": "Formula In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInInput.LockInInput": {
+   "name": "Connect In-DB",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInJoin.LockInJoin": {
+   "name": "Join In-DB",
+   "inputs": [
+    "Left",
+    "Right"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInMacroInput.LockInMacroInput": {
+   "name": "Macro Input In-DB",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "LockInGui.LockInMacroOutput.LockInMacroOutput": {
+   "name": "Macro Output In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "LockInGui.LockInOutput.LockInOutput": {
+   "name": "Write Data In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInSample.LockInSample": {
+   "name": "Sample In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInSelect.LockInSelect": {
+   "name": "Select In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInStreamIn.LockInStreamIn": {
+   "name": "Data Stream In",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInStreamOut.LockInStreamOut": {
+   "name": "Data Stream Out",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInSummarize.LockInSummarize": {
+   "name": "Summarize In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "LockInGui.LockInTranspose.LockInTranspose": {
+   "name": "Transpose In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "LockInGui.LockInUnion.LockInUnion": {
+   "name": "Union In-DB",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "Logistic_Regression/Supporting_Macros/Logistic_Regression.yxmc": {
+   "name": "Logistic Regression",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Reports",
+    "Interactive Report"
+   ],
+   "source": "official-reference"
+  },
+  "Modeling": {
+   "name": "Assisted Modeling",
+   "inputs": [
+    "Data"
+   ],
+   "outputs": [
+    "Model"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "MultiFieldBinning_v2.yxmc": {
+   "name": "Multi-Field Binning",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "NamedEntityRecognition": {
+   "name": "Named Entity Recognition",
+   "inputs": [
+    "Data",
+    "Entities"
+   ],
+   "outputs": [
+    "Data",
+    "Model"
+   ],
+   "source": "official-reference"
+  },
+  "Non_Overlapping_DT.yxmc": {
+   "name": "Non Overlapping Drivetime",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "OneDriveInput": {
+   "name": "OneDrive Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "OneDriveOutput": {
+   "name": "OneDrive Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "Optimization": {
+   "name": "Optimization",
+   "inputs": [
+    "InputO",
+    "InputA",
+    "InputB",
+    "InputQ"
+   ],
+   "outputs": [
+    "Simple",
+    "Data",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "Outlook_input": {
+   "name": "Outlook 365 Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "PDFInput": {
+   "name": "Image Input",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "PDFToText": {
+   "name": "PDF to Text",
+   "inputs": [
+    "Data Input",
+    "Template Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "PartOfSpeechTagger": {
+   "name": "Part-of-Speech Tagger",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "PlotlyCharting": {
+   "name": "Interactive Chart",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "PortfolioPluginsGui.ComposerImage.PortfolioComposerImage": {
+   "name": "Image",
+   "inputs": [
+    "Input",
+    "Action"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "PortfolioPluginsGui.ComposerLayout.PortfolioComposerLayout": {
+   "name": "Layout",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "PortfolioPluginsGui.ComposerOverlay.Overlay": {
+   "name": "Overlay",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "PortfolioPluginsGui.ComposerRender.PortfolioComposerRender": {
+   "name": "Render",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "PortfolioPluginsGui.ComposerTable.PortfolioComposerTable": {
+   "name": "Table",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "PortfolioPluginsGui.ComposerText.PortfolioComposerText": {
+   "name": "Report Text",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "PortfolioPluginsGui.Email.Email": {
+   "name": "Email",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference+real-file"
+  },
+  "PowerAutomate": {
+   "name": "Power Automate",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "PowerBIOutput": {
+   "name": "Microsoft Power BI Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predict": {
+   "name": "Predict",
+   "inputs": [
+    "Data",
+    "Model"
+   ],
+   "outputs": [
+    "PredictedData"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "Predictive Tools\\AB_Analysis.yxmc": {
+   "name": "AB Analysis",
+   "inputs": [
+    "Controls",
+    "Treatments",
+    "Performance Data"
+   ],
+   "outputs": [
+    "Output",
+    "External",
+    "Grouped Data",
+    "Interactive Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\AB_Controls.yxmc": {
+   "name": "AB Controls",
+   "inputs": [
+    "Data",
+    "Treatments"
+   ],
+   "outputs": [
+    "Controls",
+    "Assignment"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\AB_Treatments.yxmc": {
+   "name": "AB Treatments",
+   "inputs": [
+    "Data Input"
+   ],
+   "outputs": [
+    "Data Output",
+    "Report Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\AB_Trend.yxmc": {
+   "name": "AB Trend",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\ARIMA.yxmc": {
+   "name": "ARIMA",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Report",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Append_Cluster.yxmc": {
+   "name": "Append Cluster",
+   "inputs": [
+    "First Input",
+    "Second Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Association_Analysis.yxmc": {
+   "name": "Association Analysis",
+   "inputs": [
+    "Data Input"
+   ],
+   "outputs": [
+    "Output",
+    "Correlation Matrix"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Boosted_Model.yxmc": {
+   "name": "Boosted Model",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\ContingencyTable.yxmc": {
+   "name": "Contingency Table",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Data",
+    "Report",
+    "Interactive Pivot"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Count_Regression.yxmc": {
+   "name": "Count Regression",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Reports"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Create_Samples.yxmc": {
+   "name": "Create Samples",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Estimation",
+    "Validation",
+    "Holdout"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Distribution_Analysis.yxmc": {
+   "name": "Distribution Analysis",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\ETS.yxmc": {
+   "name": "ETS",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Report",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Field_Summary_Report.yxmc": {
+   "name": "Field Summary",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Reports",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Find_Nearest_Neighbors.yxmc": {
+   "name": "Find Nearest Neighbors",
+   "inputs": [
+    "Data",
+    "Query"
+   ],
+   "outputs": [
+    "Neighbors",
+    "Measures"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Forest_Model.yxmc": {
+   "name": "Forest Model",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Reports"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Frequency.yxmc": {
+   "name": "Frequency Table",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Data",
+    "Report",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Gamma_Regression.yxmc": {
+   "name": "Gamma Regression",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Reports"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Heat_Plot.yxmc": {
+   "name": "Heat Plot",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Histogram.yxmc": {
+   "name": "Histogram",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\K-Centroids_Cluster_Analysis.yxmc": {
+   "name": "K-Centroids Cluster Analysis",
+   "inputs": [
+    "Data Input"
+   ],
+   "outputs": [
+    "Output",
+    "Reports"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\K-Centroids_Diagnostics.yxmc": {
+   "name": "K-Centroids Diagnostics",
+   "inputs": [
+    "Data Input"
+   ],
+   "outputs": [
+    "Reports"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Lift_Chart.yxmc": {
+   "name": "Lift Chart",
+   "inputs": [
+    "Left Input",
+    "Right Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Linear_Regression.yxmc": {
+   "name": "Linear Regression",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Reports",
+    "Interactive Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\MB_Affinity.yxmc": {
+   "name": "MB Affinity",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\MB_Inspect.yxmc": {
+   "name": "MB Inspect",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\MB_Rules.yxmc": {
+   "name": "MB Rules",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Model Comparison.yxmc": {
+   "name": "Model Comparison",
+   "inputs": [
+    "Data",
+    "Models"
+   ],
+   "outputs": [
+    "error_measures",
+    "predictions",
+    "Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Naive_Bayes.yxmc": {
+   "name": "Naive Bayes Classifier",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Object",
+    "Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Nested_Test.yxmc": {
+   "name": "Nested Test",
+   "inputs": [
+    "Left Input",
+    "Center Input",
+    "Right Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\NetworkViz.yxmc": {
+   "name": "Network Analysis",
+   "inputs": [
+    "Nodes",
+    "Edges"
+   ],
+   "outputs": [
+    "Data",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Neural_Network.yxmc": {
+   "name": "Neural Network",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Oversample_Field.yxmc": {
+   "name": "Oversample Field",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Plot_of_Means.yxmc": {
+   "name": "Plot of Means",
+   "inputs": [
+    "Data Input"
+   ],
+   "outputs": [
+    "Graph Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Principal_Components.yxmc": {
+   "name": "Principal Components",
+   "inputs": [
+    "Data Input"
+   ],
+   "outputs": [
+    "Output",
+    "Reports"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\SVM_v2.yxmc": {
+   "name": "Support Vector Machine",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Scatterplot.yxmc": {
+   "name": "Scatterplot",
+   "inputs": [
+    "Data Input"
+   ],
+   "outputs": [
+    "Scater"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Spline_Model.yxmc": {
+   "name": "Spline Model",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Stepwise.yxmc": {
+   "name": "Stepwise",
+   "inputs": [
+    "Left Input",
+    "Right Input"
+   ],
+   "outputs": [
+    "Output",
+    "Reports"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\TS_Compare.yxmc": {
+   "name": "TS Compare",
+   "inputs": [
+    "Left Input",
+    "Right Input"
+   ],
+   "outputs": [
+    "Output",
+    "Report",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\TS_Covariate_Forecast.yxmc": {
+   "name": "TS Covariate Forecast",
+   "inputs": [
+    "Left",
+    "Right"
+   ],
+   "outputs": [
+    "Output",
+    "Report",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\TS_Forecast.yxmc": {
+   "name": "TS Forecast",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Report",
+    "Interactive Viz"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\TS_Plot.yxmc": {
+   "name": "TS Plot",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Test_of_Means.yxmc": {
+   "name": "Test of Means",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Data",
+    "Report"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\TimeSeriesFiller.yxmc": {
+   "name": "TS Filler",
+   "inputs": [
+    "Unfilled Input"
+   ],
+   "outputs": [
+    "Filled Output"
+   ],
+   "source": "official-reference"
+  },
+  "Predictive Tools\\Violin_Plot.yxmc": {
+   "name": "Violin Plot",
+   "inputs": [
+    "Data Input"
+   ],
+   "outputs": [
+    "Graph Output"
+   ],
+   "source": "official-reference"
+  },
+  "Prompt": {
+   "name": "Prompt",
+   "inputs": [
+    "Model",
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Prompt_1_0": {
+   "name": "Prompt_1_0",
+   "inputs": [
+    "Input",
+    "Model"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "real-file"
+  },
+  "RandomRecords.yxmc": {
+   "name": "Random % Sample",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Regression": {
+   "name": "Regression",
+   "inputs": [
+    "Model"
+   ],
+   "outputs": [
+    "Model"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "ReportHeader": {
+   "name": "ReportHeader",
+   "inputs": [
+    "Report Layout"
+   ],
+   "outputs": [
+    "Output13"
+   ],
+   "source": "real-file"
+  },
+  "ReportHeader\\Supporting_Macros\\RHEngine.yxmc": {
+   "name": "Report Header",
+   "inputs": [
+    "Report Layout"
+   ],
+   "outputs": [
+    "Output13"
+   ],
+   "source": "official-reference"
+  },
+  "SalesforceInput": {
+   "name": "Salesforce Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "SalesforceOutput": {
+   "name": "Salesforce Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "Score": {
+   "name": "Score",
+   "inputs": [
+    "Data",
+    "Model"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "SelectRecords.yxmc": {
+   "name": "Select Records",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "Sentiment": {
+   "name": "Sentiment Analysis",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "ServiceNowInput": {
+   "name": "ServiceNow Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "SharePointInput": {
+   "name": "SharePoint Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "SharepointOutput": {
+   "name": "SharePoint Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "SimSampling": {
+   "name": "Simulation Sampling",
+   "inputs": [
+    "SampleData",
+    "SimulationData"
+   ],
+   "outputs": [
+    "Data"
+   ],
+   "source": "official-reference"
+  },
+  "SimSummary": {
+   "name": "Simulation Summary",
+   "inputs": [
+    "Field Input"
+   ],
+   "outputs": [
+    "Data",
+    "Report",
+    "Interactive"
+   ],
+   "source": "official-reference"
+  },
+  "SpearmanCorrCoeff.yxmc": {
+   "name": "Spearman Correlation",
+   "inputs": [
+    "Field Selection"
+   ],
+   "outputs": [
+    "Output16"
+   ],
+   "source": "official-reference"
+  },
+  "SunScoring": {
+   "name": "Simulation Scoring",
+   "inputs": [
+    "Model",
+    "Validation",
+    "Simulation"
+   ],
+   "outputs": [
+    "Data"
+   ],
+   "source": "official-reference"
+  },
+  "TableauInput": {
+   "name": "Tableau Input",
+   "inputs": [],
+   "outputs": [
+    "Output1",
+    "Output2",
+    "Output3"
+   ],
+   "source": "official-reference"
+  },
+  "TableauOutput": {
+   "name": "Tableau Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "TextClassification": {
+   "name": "Text Classification",
+   "inputs": [
+    "Training",
+    "Validation"
+   ],
+   "outputs": [
+    "Model",
+    "Evaluation"
+   ],
+   "source": "official-reference"
+  },
+  "TextPreProcessing": {
+   "name": "Text Pre-processing",
+   "inputs": [
+    "Input",
+    "Stopwords"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "TextSummary": {
+   "name": "Text Summary",
+   "inputs": [
+    "Data"
+   ],
+   "outputs": [
+    "Summary"
+   ],
+   "source": "official-reference"
+  },
+  "TopicModel": {
+   "name": "Topic Modeling",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Data",
+    "Report",
+    "Model"
+   ],
+   "source": "official-reference"
+  },
+  "Transformation": {
+   "name": "Transformation",
+   "inputs": [
+    "Model"
+   ],
+   "outputs": [
+    "Model"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "VisualLayout": {
+   "name": "Visual Layout",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference+real-file"
+  },
+  "WeightedAvg.yxmc": {
+   "name": "Weighted Average",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "WordCloud": {
+   "name": "Word Cloud",
+   "inputs": [
+    "imageInput",
+    "textInput"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "ZeroShotTextClassification": {
+   "name": "Zero-shot Text Classification",
+   "inputs": [
+    "Data",
+    "Labels"
+   ],
+   "outputs": [
+    "Data"
+   ],
+   "source": "official-reference"
+  },
+  "azure_data_lake_input": {
+   "name": "Azure Data Lake File Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "azure_data_lake_output": {
+   "name": "Azure Data Lake File Output",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  },
+  "field_sorter": {
+   "name": "field_sorter",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "real-file"
+  },
+  "import_geotiff": {
+   "name": "import_geotiff",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "real-file"
+  },
+  "marketo-append": {
+   "name": "Marketo Append",
+   "inputs": [
+    "Input"
+   ],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "marketo-input": {
+   "name": "Marketo Input",
+   "inputs": [],
+   "outputs": [
+    "Output"
+   ],
+   "source": "official-reference"
+  },
+  "marketo-output": {
+   "name": "Marketo Output",
+   "inputs": [
+    "Input1"
+   ],
+   "outputs": [],
+   "source": "official-reference"
+  }
+ }
+}

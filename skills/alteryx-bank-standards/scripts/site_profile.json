@@ -1,0 +1,8 @@
+{
+  "_comment": "Site settings for the builder and validator. Confirm every value with the Alteryx admin team before relying on it.",
+  "target_yxmd_ver": "2025.1",
+  "approved_indb_connections": [],
+  "allow_plugins": [],
+  "header_required_labels": ["PURPOSE", "OWNER", "INPUTS", "OUTPUTS", "SCHEDULE", "CONTROLS", "EUC/MRM ID", "CHANGE LOG"],
+  "layout": {"max_crossings": 2, "max_crossings_per_connection": 0.05, "max_tools_per_container": 15}
+}
