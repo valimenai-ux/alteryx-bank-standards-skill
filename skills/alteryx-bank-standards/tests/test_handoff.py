@@ -21,7 +21,7 @@ def test_handoff_names_every_script_and_reference():
 def test_every_path_the_handoff_mentions_exists():
     for rel in set(re.findall(r"`((?:references|scripts|tests)/[A-Za-z0-9_./-]+)`", HANDOFF)):
         assert (SKILL / rel).exists(), f"HANDOFF.md mentions {rel}, which does not exist"
-    for name in ("README.md", "AGENTS.md", "GOLDEN_TEMPLATE_REQUEST.md", "PLAN.md", "NOTICE"):
+    for name in ("README.md", "AGENTS.md", "GOLDEN_TEMPLATE_REQUEST.md", "PLAN.md", "NOTICE", "LICENSE"):
         assert name in HANDOFF and (ROOT / name).exists(), name
 
 

@@ -45,7 +45,11 @@ Then set your Designer version and approved connection names in `skills/alteryx-
 - **Claude Code:** copy or symlink `skills/alteryx-bank-standards/` into your skills folder; it triggers on Alteryx requests.
 - **Any other model or agent:** point it at `AGENTS.md`. The handoff explains what to do with or without the ability to run code, and ends with a starting prompt you can paste.
 
-Independent project: not affiliated with or endorsed by Alteryx, Snowflake or any bank. No licence has been chosen yet; see `NOTICE`.
+Independent project: not affiliated with or endorsed by Alteryx, Snowflake or any bank.
+
+## Licence
+
+Apache License 2.0. See `LICENSE` and `NOTICE`. It is provided as is, without warranty: this is a draft that has not been run in Alteryx, and the standards and governance text are proposals, not advice.
 
 ## What it does not do
 

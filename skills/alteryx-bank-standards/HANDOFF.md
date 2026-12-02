@@ -140,7 +140,7 @@ scripts/
 tests/                        pytest suite and negative fixtures
 ```
 
-At the repository root: `README.md` (overview), `AGENTS.md` (pointer to this file), `GOLDEN_TEMPLATE_REQUEST.md` (what to ask a Designer user to save), `PLAN.md` (how the package was built and what changed), `NOTICE` (third-party attribution).
+At the repository root: `README.md` (overview), `AGENTS.md` (pointer to this file), `GOLDEN_TEMPLATE_REQUEST.md` (what to ask a Designer user to save), `PLAN.md` (how the package was built and what changed), `LICENSE` (Apache-2.0) and `NOTICE` (copyright and third-party attribution).
 
 ## 8. Keeping it correct
 
@@ -199,7 +199,7 @@ Not done or not known:
 - **The standards, customer-data rules and governance checklist are proposals.** No bank function has ratified them. Where a bank's own policy says more, it wins.
 - **The examples use finance data.** They are patterns; the scope is bank-wide.
 - **There is no command to re-lay-out an existing workflow.** The validator reports a tangled canvas someone else drew; nothing rearranges it.
-- **No licence has been chosen for this package.** `NOTICE` records the one third-party attribution.
+- **Licence:** Apache-2.0 (`LICENSE` at the repository root). `NOTICE` carries the copyright line and the one third-party attribution; keep both when redistributing, and add a line to `NOTICE` if you bring in more third-party material.
 - `run_engine.ps1` has never been executed.
 
 ## 10. Mistakes a new model makes here

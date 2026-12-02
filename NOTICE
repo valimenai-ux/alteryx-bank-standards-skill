@@ -1,3 +1,8 @@
+alteryx-bank-standards-skill
+Copyright 2026 the alteryx-bank-standards-skill contributors
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
 Third-party attribution
 
 The list of recognised Alteryx plugin strings and anchor names in
@@ -10,9 +15,8 @@ from it in references/tool-catalog.md, is derived in part from:
   https://www.apache.org/licenses/LICENSE-2.0
 
 That data was merged with anchor names observed in publicly available workflow files and
-reformatted. No workflow files from third parties are included in this repository.
+reformatted, so the result differs from the original file. No workflow files from third
+parties are included in this repository.
 
 Alteryx and Alteryx Designer are trademarks of Alteryx, Inc. This project is independent and is
 not affiliated with, endorsed by or supported by Alteryx, Inc., Snowflake Inc. or any bank.
-
-No licence has yet been chosen for the original material in this repository.
